@@ -1,0 +1,19 @@
+# Waline 评论后端（Docker Compose，内置 SQLite，无需另装数据库）
+# 由 server-setup.sh 自动替换占位符后复制到 /opt/waline/docker-compose.yml
+services:
+  waline:
+    container_name: waline
+    image: lizheming/waline:latest
+    restart: always
+    ports:
+      - "127.0.0.1:8360:8360"
+    volumes:
+      - ./data:/app/data
+    environment:
+      TZ: Asia/Shanghai
+      SQLITE_PATH: /app/data
+      JWT_TOKEN: __JWT_TOKEN__
+      SITE_NAME: 我的博客
+      SITE_URL: https://__DOMAIN__
+      SECURE_DOMAINS: __DOMAIN__
+      AUTHOR_EMAIL: __EMAIL__
