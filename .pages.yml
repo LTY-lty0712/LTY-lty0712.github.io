@@ -1,0 +1,44 @@
+# Pages CMS 配置（https://pagescms.org）
+# 在浏览器打开 app.pagescms.org 并用 GitHub 登录后，即可在线写文章、传图片
+media:
+  input: source/img
+  output: /img
+
+content:
+  - name: posts
+    label: 文章
+    type: collection
+    path: source/_posts
+    view:
+      fields: [title, date, tags, categories]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: 标题
+        type: string
+        required: true
+      - name: date
+        label: 发布日期
+        type: date
+        options:
+          time: true
+          format: YYYY-MM-DD HH:mm:ss
+      - name: tags
+        label: 标签
+        type: string
+        list: true
+      - name: categories
+        label: 分类
+        type: string
+        list: true
+      - name: description
+        label: 摘要
+        type: text
+      - name: top_img
+        label: 封面图（可选，如 /img/01.jpg）
+        type: string
+      - name: body
+        label: 正文
+        type: rich-text
